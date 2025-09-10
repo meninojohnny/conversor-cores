@@ -1,0 +1,130 @@
+body{
+    font-family:sans-serif;
+    background:#f6f7fb;
+    margin:0;
+    padding:20px
+}
+
+.container{
+    max-width:80%;
+    margin:0 auto;
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1)
+}
+
+h1{
+    font-size:20px;
+    margin-bottom:20px
+}
+
+label{
+    display:block;
+    margin:8px 0 4px
+}
+
+select,
+input,
+button{
+    width:100%;
+    padding:8px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:6px
+}
+    
+.actions{
+    display:flex;
+    gap:8px
+}
+    
+.actions button{
+    flex:1;
+    padding:10px;
+    border-radius:6px;
+    border:0;
+    cursor:pointer
+}
+
+.btn-convert{
+    background:#2b6cb0;
+    color:#fff
+}
+
+.btn-clear{
+    background:#e2e8f0;
+    color:#111
+}
+
+.result{
+    padding:10px;
+    background:#f0f0f0;
+    border-radius:6px;
+    margin-top:10px;
+    font-family:monospace
+}
+
+.preview{
+    height:80px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    margin-top:12px
+}
+
+.small{
+    font-size:13px;
+    color:#555
+}
+
+.examples {
+    margin-top: 20px;
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+.examples h2 { 
+    margin: 0 0 12px; 
+    font-size: 16px; 
+
+}
+
+.examples table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.examples th, .examples td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.examples th {
+    background: #fafafa;
+    font-weight: 600;
+}
+
+.sample-box {
+    display:inline-block;
+    width:20px;
+    height:20px;
+    border-radius:4px;
+    border:1px solid rgba(0,0,0,0.08);
+    margin-left:6px;
+    vertical-align:middle;
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; 
+}
+
+@media (max-width:860px){
+    .examples table { 
+        font-size:12px; 
+    }
+}

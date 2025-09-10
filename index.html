@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conversor de Cores</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Cores</h1>
+        <label for="fromSystem">De:</label>
+        <select id="fromSystem">
+            <option value="rgb">RGB</option>
+            <option value="cmyk">CMYK</option>
+            <option value="hsl">HSL</option>
+            <option value="hsv">HSV</option>
+        </select>
+
+        <label for="colorValue">Valor:</label>
+        <input type="text" id="colorValue" placeholder="Ex: 255,0,0" />
+        <div class="small">Digite os componentes separados por vírgula ou espaço (p.ex.: <code>255,0,0</code> para RGB).</div>
+
+        <label for="toSystem">Para:</label>
+        <select id="toSystem">
+            <option value="rgb">RGB</option>
+            <option value="cmyk">CMYK</option>
+            <option value="hsl">HSL</option>
+            <option value="hsv">HSV</option>
+        </select>
+
+        <div class="actions">
+            <button id="convert" class="btn-convert">Converter</button>
+            <button id="clear" class="btn-clear">Limpar</button>
+        </div>
+
+        <div id="result" class="result">Resultado: </div>
+
+        <div id="preview" class="preview" aria-hidden="true" style="display:none"></div>
+
+        <div class="examples" aria-label="Exemplos de cores">
+          <h2>Exemplos</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Cor</th>
+                <th>Amostra</th>
+                <th>RGB (R, G, B)</th>
+                <th>CMYK (C, M, Y, K)</th>
+                <th>HSL (H, S, L)</th>
+                <th>HSV (H, S, V)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Preto</td>
+                <td><span class="sample-box" style="background-color: rgb(0,0,0)"></span></td>
+                <td class="mono">(0, 0, 0)</td>
+                <td class="mono">(0.0, 0.0, 0.0, 1.0)</td>
+                <td class="mono">(0, 0.0, 0.0)</td>
+                <td class="mono">(0, 0.0, 0.0)</td>
+              </tr>
+              <tr>
+                <td>Branco</td>
+                <td><span class="sample-box" style="background-color: rgb(255,255,255)"></span></td>
+                <td class="mono">(255, 255, 255)</td>
+                <td class="mono">(0.0, 0.0, 0.0, 0.0)</td>
+                <td class="mono">(0, 0.0, 1.0)</td>
+                <td class="mono">(0, 0.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Vermelho</td>
+                <td><span class="sample-box" style="background-color: rgb(255,0,0)"></span></td>
+                <td class="mono">(255, 0, 0)</td>
+                <td class="mono">(0.0, 1.0, 1.0, 0.0)</td>
+                <td class="mono">(0, 1.0, 0.5)</td>
+                <td class="mono">(0, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Verde</td>
+                <td><span class="sample-box" style="background-color: rgb(0,255,0)"></span></td>
+                <td class="mono">(0, 255, 0)</td>
+                <td class="mono">(1.0, 0.0, 1.0, 0.0)</td>
+                <td class="mono">(120, 1.0, 0.5)</td>
+                <td class="mono">(120, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Azul</td>
+                <td><span class="sample-box" style="background-color: rgb(0,0,255)"></span></td>
+                <td class="mono">(0, 0, 255)</td>
+                <td class="mono">(1.0, 1.0, 0.0, 0.0)</td>
+                <td class="mono">(240, 1.0, 0.5)</td>
+                <td class="mono">(240, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Amarelo</td>
+                <td><span class="sample-box" style="background-color: rgb(255,255,0)"></span></td>
+                <td class="mono">(255, 255, 0)</td>
+                <td class="mono">(0.0, 0.0, 1.0, 0.0)</td>
+                <td class="mono">(60, 1.0, 0.5)</td>
+                <td class="mono">(60, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Ciano</td>
+                <td><span class="sample-box" style="background-color: rgb(0,255,255)"></span></td>
+                <td class="mono">(0, 255, 255)</td>
+                <td class="mono">(1.0, 0.0, 0.0, 0.0)</td>
+                <td class="mono">(180, 1.0, 0.5)</td>
+                <td class="mono">(180, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Magenta</td>
+                <td><span class="sample-box" style="background-color: rgb(255,0,255)"></span></td>
+                <td class="mono">(255, 0, 255)</td>
+                <td class="mono">(0.0, 1.0, 0.0, 0.0)</td>
+                <td class="mono">(300, 1.0, 0.5)</td>
+                <td class="mono">(300, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Cinza 50%</td>
+                <td><span class="sample-box" style="background-color: rgb(128,128,128)"></span></td>
+                <td class="mono">(128, 128, 128)</td>
+                <td class="mono">(0.0, 0.0, 0.0, 0.5)</td>
+                <td class="mono">(0, 0.0, 0.5)</td>
+                <td class="mono">(0, 0.0, 0.5)</td>
+              </tr>
+              <tr>
+                <td>Laranja</td>
+                <td><span class="sample-box" style="background-color: rgb(255,165,0)"></span></td>
+                <td class="mono">(255, 165, 0)</td>
+                <td class="mono">(0.0, 0.353, 1.0, 0.0)</td>
+                <td class="mono">(39, 1.0, 0.5)</td>
+                <td class="mono">(39, 1.0, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Roxo</td>
+                <td><span class="sample-box" style="background-color: rgb(128,0,128)"></span></td>
+                <td class="mono">(128, 0, 128)</td>
+                <td class="mono">(0.5, 1.0, 0.0, 0.5)</td>
+                <td class="mono">(300, 1.0, 0.25)</td>
+                <td class="mono">(300, 1.0, 0.5)</td>
+              </tr>
+              <tr>
+                <td>Rosa Choque</td>
+                <td><span class="sample-box" style="background-color: rgb(255,105,180)"></span></td>
+                <td class="mono">(255, 105, 180)</td>
+                <td class="mono">(0.0, 0.59, 0.29, 0.0)</td>
+                <td class="mono">(330, 1.0, 0.71)</td>
+                <td class="mono">(330, 0.59, 1.0)</td>
+              </tr>
+              <tr>
+                <td>Marrom</td>
+                <td><span class="sample-box" style="background-color: rgb(165,42,42)"></span></td>
+                <td class="mono">(165, 42, 42)</td>
+                <td class="mono">(0.0, 0.745, 0.745, 0.35)</td>
+                <td class="mono">(0, 0.59, 0.41)</td>
+                <td class="mono">(0, 0.75, 0.65)</td>
+              </tr>
+              <tr>
+                <td>Verde Oliva</td>
+                <td><span class="sample-box" style="background-color: rgb(128,128,0)"></span></td>
+                <td class="mono">(128, 128, 0)</td>
+                <td class="mono">(0.0, 0.0, 1.0, 0.5)</td>
+                <td class="mono">(60, 1.0, 0.25)</td>
+                <td class="mono">(60, 1.0, 0.5)</td>
+              </tr>
+              <tr>
+                <td>Azul-petróleo (Teal)</td>
+                <td><span class="sample-box" style="background-color: rgb(0,128,128)"></span></td>
+                <td class="mono">(0, 128, 128)</td>
+                <td class="mono">(1.0, 0.0, 0.0, 0.5)</td>
+                <td class="mono">(180, 1.0, 0.25)</td>
+                <td class="mono">(180, 1.0, 0.5)</td>
+              </tr>
+              <tr>
+                <td>Azul-celeste</td>
+                <td><span class="sample-box" style="background-color: rgb(135,206,235)"></span></td>
+                <td class="mono">(135, 206, 235)</td>
+                <td class="mono">(0.43, 0.12, 0.0, 0.08)</td>
+                <td class="mono">(197, 0.71, 0.73)</td>
+                <td class="mono">(197, 0.43, 0.92)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
